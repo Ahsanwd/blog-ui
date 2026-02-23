@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Future of AI-Assisted Design &mdash; Inkwell</title>
+    <meta name="description"
+        content="As artificial intelligence reshapes every industry, designers find themselves at a crossroads — should they fear the machine or embrace it as a collaborator?" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,500&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#dde6ff',
+                            200: '#c3d0ff',
+                            300: '#9eb1ff',
+                            400: '#7585fb',
+                            500: '#5b63f5',
+                            600: '#4a47ea',
+                            700: '#3d38d0',
+                            800: '#3230a8',
+                            900: '#2e2e85',
+                        },
+                    },
+                    typography: {},
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0f1a;
+            color: #e2e4f0;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .grad-text {
+            background: linear-gradient(135deg, #7585fb 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .shimmer-badge {
+            background: linear-gradient(90deg, #5b63f5 0%, #9b5de5 50%, #5b63f5 100%);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d0f1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3d38d0;
+            border-radius: 4px;
+        }
+
+        /* Article prose */
+        .prose-inkwell {
+            color: #c8cce0;
+            line-height: 1.85;
+        }
+
+        .prose-inkwell h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 2rem 0 1rem;
+        }
+
+        .prose-inkwell h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e2e4f0;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .prose-inkwell p {
+            margin-bottom: 1.4rem;
+        }
+
+        .prose-inkwell strong {
+            color: #fff;
+        }
+
+        .prose-inkwell a {
+            color: #7585fb;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .prose-inkwell blockquote {
+            border-left: 3px solid #5b63f5;
+            padding: 1rem 1.5rem;
+            background: rgba(91, 99, 245, 0.08);
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #a8b0cc;
+        }
+
+        .prose-inkwell ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.4rem;
+        }
+
+        .prose-inkwell ul li {
+            padding-left: 1.4rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .prose-inkwell ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #7585fb;
+        }
+
+        .prose-inkwell code {
+            background: rgba(91, 99, 245, 0.15);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.875em;
+            color: #9eb1ff;
+        }
+
+        .prose-inkwell pre {
+            background: #0a0b13;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .prose-inkwell pre code {
+            background: none;
+            padding: 0;
+            color: #9eb1ff;
+        }
+
+        /* TOC */
+        .toc-item.active {
+            color: #7585fb;
+        }
+
+        .toc-item.active::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 100%;
+            background: #5b63f5;
+            position: absolute;
+            left: -1px;
+            border-radius: 4px;
+        }
+
+        .toc-item {
+            transition: color 0.2s;
+        }
+
+        /* Progress bar */
+        #read-progress {
+            transition: width 0.1s linear;
+        }
+
+        /* Like button pulse */
+        @keyframes pulse-like {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.3)
+            }
+        }
+
+        .like-pulse {
+            animation: pulse-like 0.3s ease;
+        }
+
+        /* Share tooltip */
+        .share-tooltip {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: all 0.2s;
+            pointer-events: none;
+        }
+
+        .share-btn:hover .share-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Read progress bar -->
+    <div class="fixed top-0 left-0 z-[60] h-0.5 w-0 shimmer-badge" id="read-progress"></div>
+
+    <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+    <header class="sticky top-0 z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <div
+                    class="w-8 h-8 rounded-lg shimmer-badge flex items-center justify-center text-white font-black text-sm">
+                    ✦</div>
+                <span class="text-xl font-extrabold tracking-tight text-white">Inkwell</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="index.html" class="hover:text-white transition">← Back to Home</a>
+                <a href="#" class="hover:text-white transition">Topics</a>
+                <a href="#" class="hover:text-white transition">Newsletter</a>
+            </nav>
+            <a href="#"
+                class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full shimmer-badge text-white text-sm font-semibold hover:opacity-90 transition">
+                Write a Post
+            </a>
+            <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════ HERO IMAGE ═══════════════════════════ -->
+    <div class="relative h-64 sm:h-80 md:h-96 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&auto=format&fit=crop"
+            alt="AI Design Cover" class="w-full h-full object-cover" />
+        <div class="absolute inset-0"
+            style="background:linear-gradient(to bottom, rgba(13,15,26,0.2) 0%, rgba(13,15,26,1) 100%);"></div>
+        <div class="absolute inset-x-0 bottom-0 max-w-3xl mx-auto px-4 pb-8">
+            <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase shimmer-badge text-white mb-3">✦
+                Featured</span>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ ARTICLE LAYOUT ═══════════════════════════ -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 -mt-8 relative">
+        <div class="flex flex-col lg:flex-row gap-10 items-start">
+
+            <!-- ─────────────── Left Floating Actions (desktop) ─────────────── -->
+            <div class="hidden lg:flex flex-col items-center gap-5 sticky top-24 pt-4 w-12 flex-shrink-0">
+                <!-- Like -->
+                <div class="flex flex-col items-center gap-1">
+                    <button id="like-btn" onclick="toggleLike()"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-rose-400 hover:border-rose-500/30 transition"
+                        title="Like">
+                        <svg id="like-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </button>
+                    <span id="like-count" class="text-xs text-slate-600">248</span>
+                </div>
+                <!-- Comment -->
+                <div class="flex flex-col items-center gap-1">
+                    <a href="#comments"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-brand-400 transition"
+                        title="Comments">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </a>
+                    <span class="text-xs text-slate-600">34</span>
+                </div>
+                <!-- Share -->
+                <div class="relative share-btn flex flex-col items-center gap-1">
+                    <button
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-brand-400 transition"
+                        title="Share">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                        </svg>
+                    </button>
+                    <span
+                        class="share-tooltip absolute left-14 top-1/2 -translate-y-1/2 bg-brand-600 text-white text-xs px-3 py-1.5 rounded-lg whitespace-nowrap">Copy
+                        link</span>
+                </div>
+                <!-- Bookmark -->
+                <div class="flex flex-col items-center gap-1">
+                    <button onclick="toggleBookmark(this)"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-amber-400 transition"
+                        title="Bookmark">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─────────────── ARTICLE ─────────────── -->
+            <article class="flex-1 max-w-3xl mx-auto lg:mx-0">
+
+                <!-- Breadcrumb -->
+                <nav class="flex items-center gap-2 text-xs text-slate-600 mb-6 flex-wrap">
+                    <a href="index.html" class="hover:text-slate-400 transition">Home</a>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <a href="#" class="hover:text-slate-400 transition">AI</a>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span class="text-slate-500">The Future of AI-Assisted Design</span>
+                </nav>
+
+                <!-- Meta badges -->
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/25">🤖
+                        AI</span>
+                    <span
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-violet-500/15 text-violet-400 border border-violet-500/25">🎨
+                        Design</span>
+                    <span class="text-xs text-slate-600 ml-auto">Feb 20, 2026 &middot; 8 min read</span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+                    The Future of AI-Assisted Design: Where Creativity Meets Machine Intelligence
+                </h1>
+
+                <!-- Author row -->
+                <div class="flex items-center gap-4 mb-8 pb-8 border-b border-white/8">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=sophia"
+                        class="w-12 h-12 rounded-full border-2 border-brand-400/40" alt="Sophia Reeves" />
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <p class="text-sm font-semibold text-white">Sophia Reeves</p>
+                            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+                            <a href="#"
+                                class="text-xs text-brand-400 hover:text-brand-300 transition font-medium">Follow</a>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Senior Design Researcher at Anthropic Labs</p>
+                    </div>
+                    <!-- Mobile share -->
+                    <div class="flex items-center gap-2 md:hidden">
+                        <button
+                            class="w-9 h-9 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-rose-400 transition"
+                            onclick="toggleLike()">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </button>
+                        <button
+                            class="w-9 h-9 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-brand-400 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Article Content -->
+                <div class="prose-inkwell" id="article-body">
+
+                    <p>
+                        <strong>It was a Tuesday afternoon in 2024</strong> when designer Kai Huang realized something
+                        had shifted. He'd been using AI tools as assistants for months — generating moodboards,
+                        suggesting type pairings, producing quick mockups. But that day, working on a fintech dashboard,
+                        the AI didn't just assist. It challenged him. It surfaced an accessibility issue he'd missed and
+                        proposed an information hierarchy he wouldn't have considered.
+                    </p>
+
+                    <blockquote>
+                        "I felt a mix of surprise and slight unease," Kai told me. "Like when a junior colleague
+                        suddenly knows something you don't. It changes the dynamic."
+                    </blockquote>
+
+                    <p>
+                        That dynamic shift is happening across design studios around the world. Artificial intelligence
+                        is no longer a novelty in the creative process — it's a collaborator. And how designers navigate
+                        this partnership will define the quality of digital products for the next decade.
+                    </p>
+
+                    <h2>The Myth of the Replacement</h2>
+
+                    <p>
+                        The loudest conversation around AI and design has been about replacement: will machines make
+                        designers redundant? It's a reasonable concern on the surface, but it misunderstands what design
+                        actually is.
+                    </p>
+
+                    <p>
+                        Design is not the act of moving pixels. It's the act of making decisions about human experience
+                        — decisions that require empathy, cultural context, and deep understanding of user psychology.
+                        No language model, however powerful, has lived inside a human body, navigated institutional
+                        bureaucracy, or felt the specific frustration of a checkout flow that loses your cart.
+                    </p>
+
+                    <ul>
+                        <li>AI excels at pattern recognition and synthesis across vast datasets</li>
+                        <li>Humans excel at contextual judgment with incomplete information</li>
+                        <li>The strongest outcomes emerge from intentional collaboration between both</li>
+                        <li>The designer's role is shifting from maker to <em>curator and director</em></li>
+                    </ul>
+
+                    <h2>What Changes, What Doesn't</h2>
+
+                    <p>
+                        Let's be specific. What does AI demonstrably do well in a design workflow today?
+                    </p>
+
+                    <h3>Image and asset generation</h3>
+                    <p>
+                        Tools like Midjourney, DALL·E 3, and Adobe Firefly have transformed early-stage ideation. A
+                        designer can generate fifty visual directions in the time it used to take to brief a
+                        photographer. This is unambiguously good — it compresses the explore phase dramatically.
+                    </p>
+
+                    <h3>Code generation from design</h3>
+                    <p>
+                        Figma's new AI features, combined with tools like <code>v0.dev</code> and <code>Anima</code>,
+                        can turn components into production-ready code with increasing fidelity. Junior developers who
+                        once spent hours implementing designs can now work at 3× speed.
+                    </p>
+
+                    <pre><code>// AI-generated component from design spec
+const PricingCard = ({ tier, price, features, cta }) => (
+  &lt;div className="rounded-2xl bg-white/5 border border-white/10 p-6"&gt;
+    &lt;h3 className="text-lg font-bold"&gt;{tier}&lt;/h3&gt;
+    &lt;span className="text-3xl font-black grad-text"&gt;{price}&lt;/span&gt;
+    {features.map(f =&gt; &lt;FeatureRow key={f} label={f} /&gt;)}
+    &lt;Button variant="primary"&gt;{cta}&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+
+                    <h3>Accessibility auditing</h3>
+                    <p>
+                        AI-powered linting can now flag contrast issues, missing ARIA roles, and cognitive load problems
+                        in real-time. This area alone may be the most impactful — accessibility is chronically
+                        underprioritised, and automated enforcement changes that equation.
+                    </p>
+
+                    <blockquote>
+                        The future of design isn't humans vs. machines. It's humans who use machines vs. humans who
+                        don't.
+                    </blockquote>
+
+                    <h2>The Skills That Will Matter More, Not Less</h2>
+
+                    <p>
+                        As AI absorbs execution tasks, the uniquely human skills — the ones that make the difference
+                        between a product people tolerate and one they love — become more valuable, not less.
+                    </p>
+
+                    <ul>
+                        <li><strong>Systems thinking:</strong> designing for complexity, edge cases, and long-term
+                            evolution</li>
+                        <li><strong>Storytelling:</strong> communicating why a design is the right design to
+                            stakeholders who control the budget</li>
+                        <li><strong>Research synthesis:</strong> turning ambiguous user signals into clear design
+                            direction</li>
+                        <li><strong>Ethical reasoning:</strong> recognising and resisting the pressure to use design
+                            against users</li>
+                    </ul>
+
+                    <p>
+                        These are not skills you learn from a tutorial. They come from years of practice, failure, and
+                        honest reflection. AI cannot compress that timeline. What it can do is free you to spend more
+                        time on them.
+                    </p>
+
+                    <h2>A Practical Framework for Integration</h2>
+
+                    <p>
+                        If you're a designer trying to figure out where to start, the answer is simpler than the hype
+                        suggests. Treat AI as a very fast, very well-read, slightly overconfident collaborator. Set the
+                        direction yourself. Use AI to accelerate the journey.
+                    </p>
+
+                    <p>
+                        Start with the parts of your workflow that feel most repetitive and least interesting. That's
+                        usually where AI can give you the most time back — time you can reinvest in the thinking that
+                        actually differentiates your work.
+                    </p>
+
+                    <p>
+                        The designers who will thrive in the next decade are not the ones who resist this shift. They're
+                        the ones who figure out how to be better humans because of it.
+                    </p>
+
+                </div>
+
+                <!-- Tags -->
+                <div class="mt-10 flex flex-wrap gap-2">
+                    <span
+                        class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400">#AI</span>
+                    <span
+                        class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400">#Design</span>
+                    <span
+                        class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400">#FutureOfWork</span>
+                    <span
+                        class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400">#UX</span>
+                    <span
+                        class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400">#Creativity</span>
+                </div>
+
+                <!-- Share row -->
+                <div class="mt-8 flex items-center gap-4 p-5 glass rounded-2xl">
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white">Enjoyed this article?</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Share it with someone who'd love it</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleLike()"
+                            class="flex items-center gap-2 px-4 py-2 rounded-xl glass border border-white/10 text-slate-400 hover:text-rose-400 hover:border-rose-500/30 text-sm transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                            <span id="like-count-inline">248</span>
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 rounded-xl shimmer-badge text-white text-sm font-semibold hover:opacity-90 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                            </svg>
+                            Share
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Author Bio -->
+                <div class="mt-8 glass rounded-2xl p-6 flex flex-col sm:flex-row gap-5">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=sophia"
+                        class="w-16 h-16 rounded-full border-2 border-brand-400/40 flex-shrink-0" alt="Sophia Reeves" />
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="font-bold text-white">Sophia Reeves</p>
+                            <a href="#"
+                                class="px-3 py-0.5 rounded-full text-xs shimmer-badge text-white font-semibold hover:opacity-90 transition">Follow</a>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                            Senior Design Researcher at Anthropic Labs. Writing about the intersection of human
+                            creativity and machine intelligence. Previously at Google DeepMind and IDEO.
+                        </p>
+                        <div class="flex items-center gap-4 text-xs text-slate-600">
+                            <span>48 articles</span>
+                            <span>&middot;</span>
+                            <span>12.4k followers</span>
+                            <span>&middot;</span>
+                            <a href="#" class="text-brand-400 hover:text-brand-300 transition">@sophiareeves</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <section id="comments" class="mt-10">
+                    <h2 class="text-xl font-bold text-white mb-6">34 Comments</h2>
+
+                    <!-- Comment form -->
+                    <div class="glass rounded-2xl p-5 mb-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-8 h-8 rounded-full shimmer-badge flex items-center justify-center text-white text-xs font-bold">
+                                ?</div>
+                            <span class="text-sm text-slate-400">Leave a comment</span>
+                        </div>
+                        <textarea rows="3" placeholder="Share your thoughts…"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 outline-none resize-none focus:border-brand-400 transition mb-3"></textarea>
+                        <div class="flex justify-end">
+                            <button
+                                class="px-5 py-2 rounded-xl shimmer-badge text-white text-sm font-semibold hover:opacity-90 transition">Post
+                                Comment</button>
+                        </div>
+                    </div>
+
+                    <!-- Comments list -->
+                    <div class="space-y-5">
+
+                        <!-- Comment 1 -->
+                        <div class="glass rounded-2xl p-5">
+                            <div class="flex items-start gap-3">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=carlos"
+                                    class="w-9 h-9 rounded-full flex-shrink-0" alt="Carlos" />
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <p class="text-sm font-semibold text-white">Carlos Mendez</p>
+                                        <span class="text-xs text-slate-600">2 hours ago</span>
+                                    </div>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        Brilliant framing. The "curator and director" reframe is exactly the mental
+                                        model shift designers need to make right now. Bookmarking this for my team's
+                                        next retrospective.
+                                    </p>
+                                    <div class="flex items-center gap-4 mt-3 text-xs text-slate-600">
+                                        <button class="hover:text-brand-400 transition flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                            </svg>
+                                            14
+                                        </button>
+                                        <button class="hover:text-slate-300 transition">Reply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment 2 -->
+                        <div class="glass rounded-2xl p-5">
+                            <div class="flex items-start gap-3">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=nina"
+                                    class="w-9 h-9 rounded-full flex-shrink-0" alt="Nina" />
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <p class="text-sm font-semibold text-white">Nina Voss</p>
+                                        <span class="text-xs text-slate-600">5 hours ago</span>
+                                    </div>
+                                    <p class="text-sm text-slate-400 leading-relaxed">
+                                        As a designer of 12 years I was skeptical going in, but the point about
+                                        accessible auditing is so true. We've been shipping inaccessible products for
+                                        decades and if AI fixes that, I'm all for it.
+                                    </p>
+                                    <div class="flex items-center gap-4 mt-3 text-xs text-slate-600">
+                                        <button class="hover:text-brand-400 transition flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                            </svg>
+                                            27
+                                        </button>
+                                        <button class="hover:text-slate-300 transition">Reply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </article>
+
+            <!-- ─────────────── RIGHT SIDEBAR ─────────────── -->
+            <aside class="hidden xl:block w-64 flex-shrink-0 sticky top-24 space-y-6">
+
+                <!-- Table of Contents -->
+                <div class="glass rounded-2xl p-5">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Table of Contents</h3>
+                    <nav class="space-y-2 text-xs" id="toc">
+                        <a href="#"
+                            class="toc-item block py-1 pl-3 border-l border-white/10 text-slate-500 hover:text-slate-300 relative transition">The
+                            Myth of the Replacement</a>
+                        <a href="#"
+                            class="toc-item active block py-1 pl-3 border-l-2 border-brand-500 text-brand-300 relative transition">What
+                            Changes, What Doesn't</a>
+                        <a href="#"
+                            class="toc-item block py-1 pl-3 border-l border-white/10 text-slate-500 hover:text-slate-300 relative transition">The
+                            Skills That Will Matter More</a>
+                        <a href="#"
+                            class="toc-item block py-1 pl-3 border-l border-white/10 text-slate-500 hover:text-slate-300 relative transition">A
+                            Practical Framework</a>
+                    </nav>
+                </div>
+
+                <!-- Reading Progress -->
+                <div class="glass rounded-2xl p-5">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-3">Progress</h3>
+                    <div class="w-full bg-white/5 rounded-full h-1.5 mb-2">
+                        <div id="progress-sidebar" class="h-1.5 rounded-full shimmer-badge transition-all"
+                            style="width:0%"></div>
+                    </div>
+                    <p id="progress-label" class="text-xs text-slate-600 text-right">0% read</p>
+                </div>
+
+                <!-- Related Posts -->
+                <div class="glass rounded-2xl p-5">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Related Articles</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="flex gap-3 group">
+                            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=80&auto=format&fit=crop"
+                                class="w-14 h-14 rounded-lg object-cover flex-shrink-0" alt="Article" />
+                            <p
+                                class="text-xs font-medium text-slate-400 group-hover:text-white leading-snug transition line-clamp-3">
+                                Building Design Systems That Your Team Will Actually Use</p>
+                        </a>
+                        <a href="#" class="flex gap-3 group">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=80&auto=format&fit=crop"
+                                class="w-14 h-14 rounded-lg object-cover flex-shrink-0" alt="Article" />
+                            <p
+                                class="text-xs font-medium text-slate-400 group-hover:text-white leading-snug transition line-clamp-3">
+                                Prompt Engineering Is a Skill — Here's How to Get Good at It Fast</p>
+                        </a>
+                        <a href="#" class="flex gap-3 group">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=80&auto=format&fit=crop"
+                                class="w-14 h-14 rounded-lg object-cover flex-shrink-0" alt="Article" />
+                            <p
+                                class="text-xs font-medium text-slate-400 group-hover:text-white leading-snug transition line-clamp-3">
+                                Web Components in 2026: The Quiet Revolution Nobody Talks About</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Newsletter mini -->
+                <div class="rounded-2xl p-5 text-center" style="background:linear-gradient(135deg,#1e1b4b,#2d1b69);">
+                    <div
+                        class="w-10 h-10 rounded-xl shimmer-badge flex items-center justify-center text-white text-lg mx-auto mb-3">
+                        ✉</div>
+                    <p class="text-sm font-semibold text-white mb-1">Get more like this</p>
+                    <p class="text-xs text-slate-500 mb-3">Weekly in your inbox, no spam.</p>
+                    <button
+                        class="w-full py-2 rounded-xl shimmer-badge text-white text-xs font-semibold hover:opacity-90 transition">Subscribe
+                        free →</button>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- ═══════════ RELATED POSTS (full row) ═══════════ -->
+        <section class="mt-16">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold text-white">You might also like</h2>
+                <a href="index.html" class="text-sm text-brand-400 hover:text-brand-300 transition">See all →</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <article
+                    class="glass rounded-2xl overflow-hidden group flex flex-col hover:-translate-y-1 transition-transform duration-300">
+                    <a href="#" class="block overflow-hidden h-40">
+                        <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&auto=format&fit=crop"
+                            alt="Design"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    </a>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <span class="text-xs font-bold text-violet-400 mb-2">Design</span>
+                        <h3
+                            class="font-serif text-base font-bold text-white mb-2 line-clamp-2 group-hover:text-brand-300 transition">
+                            Building Scalable Design Systems That Your Team Will Actually Use</h3>
+                        <p class="text-xs text-slate-600 mt-auto">Alex Turner &middot; 5 min</p>
+                    </div>
+                </article>
+
+                <article
+                    class="glass rounded-2xl overflow-hidden group flex flex-col hover:-translate-y-1 transition-transform duration-300">
+                    <a href="#" class="block overflow-hidden h-40">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop"
+                            alt="AI" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    </a>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <span class="text-xs font-bold text-rose-400 mb-2">AI</span>
+                        <h3
+                            class="font-serif text-base font-bold text-white mb-2 line-clamp-2 group-hover:text-brand-300 transition">
+                            Prompt Engineering Is a Skill — Here's How to Get Good at It Fast</h3>
+                        <p class="text-xs text-slate-600 mt-auto">Lena Park &middot; 9 min</p>
+                    </div>
+                </article>
+
+                <article
+                    class="glass rounded-2xl overflow-hidden group flex flex-col hover:-translate-y-1 transition-transform duration-300">
+                    <a href="#" class="block overflow-hidden h-40">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop"
+                            alt="Technology"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    </a>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <span class="text-xs font-bold text-cyan-400 mb-2">Technology</span>
+                        <h3
+                            class="font-serif text-base font-bold text-white mb-2 line-clamp-2 group-hover:text-brand-300 transition">
+                            Web Components in 2026: The Quiet Revolution Nobody Talks About</h3>
+                        <p class="text-xs text-slate-600 mt-auto">Mia Chen &middot; 7 min</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+    <footer class="border-t border-white/5 py-10 px-4 mt-10">
+        <div
+            class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-6 h-6 rounded shimmer-badge flex items-center justify-center text-white text-xs font-black">
+                    ✦</div>
+                <span class="font-bold text-slate-400">Inkwell</span>
+                <span>&mdash; Stories worth reading</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#" class="hover:text-slate-300 transition">Privacy</a>
+                <a href="#" class="hover:text-slate-300 transition">Terms</a>
+                <a href="#" class="hover:text-slate-300 transition">RSS</a>
+            </div>
+            <p>&copy; 2026 Inkwell. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ── Read progress bar ──────────────────────────────────────────
+        function updateProgress() {
+            const article = document.getElementById('article-body');
+            if (!article) return;
+            const rect = article.getBoundingClientRect();
+            const total = article.offsetHeight;
+            const scrolled = Math.max(0, -rect.top + window.innerHeight * 0.5);
+            const pct = Math.min(100, (scrolled / total) * 100);
+
+            document.getElementById('read-progress').style.width = pct + '%';
+            const sidebar = document.getElementById('progress-sidebar');
+            if (sidebar) sidebar.style.width = pct + '%';
+            const label = document.getElementById('progress-label');
+            if (label) label.textContent = Math.round(pct) + '% read';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+
+        // ── Like toggle ──────────────────────────────────────────────
+        let liked = false;
+        let likeCount = 248;
+        function toggleLike() {
+            liked = !liked;
+            likeCount += liked ? 1 : -1;
+            const btn = document.getElementById('like-btn');
+            const icon = document.getElementById('like-icon');
+            const countEl = document.getElementById('like-count');
+            const inlineCount = document.getElementById('like-count-inline');
+
+            if (liked) {
+                if (icon) { icon.setAttribute('fill', '#fb7185'); icon.setAttribute('stroke', '#fb7185'); }
+                if (btn) { btn.classList.add('like-pulse'); btn.classList.replace('text-slate-400', 'text-rose-400'); }
+                setTimeout(() => btn && btn.classList.remove('like-pulse'), 300);
+            } else {
+                if (icon) { icon.setAttribute('fill', 'none'); icon.setAttribute('stroke', 'currentColor'); }
+                if (btn) btn.classList.replace('text-rose-400', 'text-slate-400');
+            }
+            if (countEl) countEl.textContent = likeCount;
+            if (inlineCount) inlineCount.textContent = likeCount;
+        }
+
+        // ── Bookmark toggle ──────────────────────────────────────────
+        function toggleBookmark(btn) {
+            btn.classList.toggle('text-amber-400');
+            btn.classList.toggle('text-slate-400');
+            const svg = btn.querySelector('svg path');
+            if (btn.classList.contains('text-amber-400')) {
+                svg.setAttribute('fill', '#fbbf24');
+            } else {
+                svg.setAttribute('fill', 'none');
+            }
+        }
+
+        // ── Mobile menu ──────────────────────────────────────────────
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            // simple nav back
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

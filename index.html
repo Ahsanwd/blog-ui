@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell &mdash; Stories Worth Reading</title>
+  <meta name="description" content="Discover thoughtful articles on design, technology, culture, and creativity. Inkwell brings you stories worth reading." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#f0f4ff',
+              100: '#dde6ff',
+              200: '#c3d0ff',
+              300: '#9eb1ff',
+              400: '#7585fb',
+              500: '#5b63f5',
+              600: '#4a47ea',
+              700: '#3d38d0',
+              800: '#3230a8',
+              900: '#2e2e85',
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.5s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: 0, transform: 'translateY(16px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #0d0f1a; color: #e2e4f0; }
+
+    /* Glassmorphism card */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Gradient text */
+    .grad-text {
+      background: linear-gradient(135deg, #7585fb 0%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Search glow */
+    #search-input:focus { box-shadow: 0 0 0 3px rgba(117,133,251,0.35); }
+
+    /* Card hover lift */
+    .blog-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(91,99,245,0.18); }
+
+    /* Category pill active */
+    .cat-pill.active {
+      background: linear-gradient(135deg,#5b63f5,#9b5de5);
+      color: #fff;
+      border-color: transparent;
+    }
+    .cat-pill { transition: all 0.2s ease; cursor: pointer; }
+    .cat-pill:hover { border-color: #7585fb; color: #7585fb; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0f1a; }
+    ::-webkit-scrollbar-thumb { background: #3d38d0; border-radius: 4px; }
+
+    /* Featured badge shimmer */
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    .shimmer-badge {
+      background: linear-gradient(90deg, #5b63f5 0%, #c084fc 50%, #5b63f5 100%);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* Staggered card animation */
+    .card-animate { opacity: 0; animation: fadeUp 0.55s ease forwards; }
+    .card-animate:nth-child(1) { animation-delay: 0.05s; }
+    .card-animate:nth-child(2) { animation-delay: 0.12s; }
+    .card-animate:nth-child(3) { animation-delay: 0.19s; }
+    .card-animate:nth-child(4) { animation-delay: 0.26s; }
+    .card-animate:nth-child(5) { animation-delay: 0.33s; }
+    .card-animate:nth-child(6) { animation-delay: 0.40s; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+  <header class="sticky top-0 z-50 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg shimmer-badge flex items-center justify-center text-white font-black text-sm">✦</div>
+        <span class="text-xl font-extrabold tracking-tight text-white group-hover:grad-text transition-all">Inkwell</span>
+      </a>
+
+      <!-- Nav links (desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="index.html" class="text-white/90 hover:text-white transition">Home</a>
+        <a href="#" class="hover:text-white transition">Topics</a>
+        <a href="#" class="hover:text-white transition">Newsletter</a>
+        <a href="#" class="hover:text-white transition">About</a>
+      </nav>
+
+      <!-- CTA -->
+      <a href="#" class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full shimmer-badge text-white text-sm font-semibold shadow-lg hover:opacity-90 transition">
+        Write a Post
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex-col gap-3 text-sm font-medium text-slate-300">
+      <a href="index.html" class="block py-2 border-b border-white/5 hover:text-white transition">Home</a>
+      <a href="#" class="block py-2 border-b border-white/5 hover:text-white transition">Topics</a>
+      <a href="#" class="block py-2 border-b border-white/5 hover:text-white transition">Newsletter</a>
+      <a href="#" class="block py-2 hover:text-white transition">About</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="relative overflow-hidden py-20 px-4 text-center">
+    <!-- Background glow blobs -->
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-brand-600/20 rounded-full blur-[120px]"></div>
+    <div class="pointer-events-none absolute top-20 left-1/4 w-72 h-72 bg-purple-600/10 rounded-full blur-[80px]"></div>
+
+    <div class="relative max-w-3xl mx-auto">
+      <span class="inline-block px-4 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-brand-500/15 text-brand-300 border border-brand-500/25 mb-5">✦ Fresh Ideas Every Week</span>
+      <h1 class="font-serif text-5xl sm:text-6xl font-bold text-white leading-tight mb-5">
+        Stories that <span class="grad-text italic">inspire</span> &amp; inform
+      </h1>
+      <p class="text-slate-400 text-lg leading-relaxed mb-10">
+        Explore handpicked articles on design, tech, productivity, and the things that make us human.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="relative max-w-xl mx-auto">
+        <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+          <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+        </div>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search articles, topics, authors…"
+          class="w-full pl-12 pr-28 py-4 rounded-2xl bg-white/[0.06] border border-white/10 text-white placeholder-slate-500 text-sm outline-none transition-all"
+        />
+        <button class="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-xl shimmer-badge text-white text-sm font-semibold hover:opacity-90 transition">
+          Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ FEATURED POST ═══════════════════════════ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <a href="post.html" class="block group">
+      <div class="relative overflow-hidden rounded-3xl" style="background:linear-gradient(135deg,#1e1b4b 0%,#1a1035 50%,#0d0f1a 100%);">
+        <div class="absolute inset-0 opacity-30" style="background:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&auto=format&fit=crop') center/cover no-repeat;"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0d0f1a]/90 via-[#0d0f1a]/60 to-transparent"></div>
+        <div class="relative p-8 sm:p-12 lg:p-16 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase shimmer-badge text-white mb-4">✦ Featured</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight mb-4 group-hover:text-brand-300 transition">
+            The Future of AI-Assisted Design: Where Creativity Meets Machine Intelligence
+          </h2>
+          <p class="text-slate-400 text-base leading-relaxed mb-6">
+            As artificial intelligence reshapes every industry, designers find themselves at a crossroads — should they fear the machine or embrace it as a collaborator?
+          </p>
+          <div class="flex items-center gap-4">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=sophia" class="w-10 h-10 rounded-full border-2 border-brand-400/50" alt="Author avatar" />
+            <div>
+              <p class="text-sm font-semibold text-white">Sophia Reeves</p>
+              <p class="text-xs text-slate-500">Feb 20, 2026 &middot; 8 min read</p>
+            </div>
+            <span class="ml-auto hidden sm:inline-flex items-center gap-1 text-brand-400 text-sm font-medium group-hover:gap-2.5 transition-all">
+              Read story
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="flex flex-col lg:flex-row gap-10">
+
+      <!-- ─────────────── BLOG CARDS GRID ─────────────── -->
+      <section class="flex-1">
+        <!-- Section header -->
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h2 class="text-2xl font-bold text-white tracking-tight">Latest Articles</h2>
+            <p class="text-sm text-slate-500 mt-1">Showing 6 of 48 posts</p>
+          </div>
+          <!-- Sort -->
+          <select id="sort-select" class="text-sm bg-white/5 border border-white/10 text-slate-300 rounded-xl px-4 py-2 outline-none cursor-pointer hover:border-brand-500/50 transition">
+            <option>Latest</option>
+            <option>Most Popular</option>
+            <option>Trending</option>
+          </select>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <article class="blog-card card-animate glass rounded-2xl overflow-hidden flex flex-col">
+            <a href="post.html" class="block overflow-hidden h-44 relative">
+              <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&auto=format&fit=crop" alt="Design Systems" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600/80 text-white backdrop-blur-sm">Design</span>
+            </a>
+            <div class="p-5 flex flex-col flex-1">
+              <a href="post.html">
+                <h3 class="font-serif text-lg font-bold text-white leading-snug mb-2 hover:text-brand-300 transition line-clamp-2">
+                  Building Scalable Design Systems That Your Team Will Actually Use
+                </h3>
+              </a>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+                Design systems promise consistency and speed, but most fail because teams don't adopt them. Here's how to build one that sticks.
+              </p>
+              <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=alex" class="w-7 h-7 rounded-full" alt="Alex" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-300 truncate">Alex Turner</p>
+                  <p class="text-xs text-slate-600">Jan 15 &middot; 5 min</p>
+                </div>
+                <button class="text-slate-600 hover:text-brand-400 transition" title="Bookmark">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="blog-card card-animate glass rounded-2xl overflow-hidden flex flex-col">
+            <a href="post.html" class="block overflow-hidden h-44 relative">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop" alt="Technology" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-600/80 text-white backdrop-blur-sm">Technology</span>
+            </a>
+            <div class="p-5 flex flex-col flex-1">
+              <a href="post.html">
+                <h3 class="font-serif text-lg font-bold text-white leading-snug mb-2 hover:text-brand-300 transition line-clamp-2">
+                  Web Components in 2026: The Quiet Revolution Nobody Talks About
+                </h3>
+              </a>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+                While frameworks battle for dominance, web components have been silently maturing into a genuinely production-ready standard.
+              </p>
+              <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=mia" class="w-7 h-7 rounded-full" alt="Mia" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-300 truncate">Mia Chen</p>
+                  <p class="text-xs text-slate-600">Feb 2 &middot; 7 min</p>
+                </div>
+                <button class="text-slate-600 hover:text-brand-400 transition" title="Bookmark">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="blog-card card-animate glass rounded-2xl overflow-hidden flex flex-col">
+            <a href="post.html" class="block overflow-hidden h-44 relative">
+              <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&auto=format&fit=crop" alt="Productivity" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600/80 text-white backdrop-blur-sm">Productivity</span>
+            </a>
+            <div class="p-5 flex flex-col flex-1">
+              <a href="post.html">
+                <h3 class="font-serif text-lg font-bold text-white leading-snug mb-2 hover:text-brand-300 transition line-clamp-2">
+                  The Deep Work Protocol: How to Reclaim Your Attention in the Age of Distraction
+                </h3>
+              </a>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+                Notifications, meetings, and open offices are draining our cognitive reserves. Here's a practical system to fight back.
+              </p>
+              <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=james" class="w-7 h-7 rounded-full" alt="James" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-300 truncate">James Okafor</p>
+                  <p class="text-xs text-slate-600">Feb 10 &middot; 6 min</p>
+                </div>
+                <button class="text-slate-600 hover:text-brand-400 transition" title="Bookmark">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="blog-card card-animate glass rounded-2xl overflow-hidden flex flex-col">
+            <a href="post.html" class="block overflow-hidden h-44 relative">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop" alt="AI" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600/80 text-white backdrop-blur-sm">AI</span>
+            </a>
+            <div class="p-5 flex flex-col flex-1">
+              <a href="post.html">
+                <h3 class="font-serif text-lg font-bold text-white leading-snug mb-2 hover:text-brand-300 transition line-clamp-2">
+                  Prompt Engineering Is a Skill — Here's How to Get Good at It Fast
+                </h3>
+              </a>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+                Crafting the right prompts is becoming as valuable as knowing how to code. Master the fundamentals before everyone else does.
+              </p>
+              <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=lena" class="w-7 h-7 rounded-full" alt="Lena" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-300 truncate">Lena Park</p>
+                  <p class="text-xs text-slate-600">Feb 14 &middot; 9 min</p>
+                </div>
+                <button class="text-slate-600 hover:text-brand-400 transition" title="Bookmark">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="blog-card card-animate glass rounded-2xl overflow-hidden flex flex-col">
+            <a href="post.html" class="block overflow-hidden h-44 relative">
+              <img src="https://images.unsplash.com/photo-1417325384643-aac51acc9e5d?w=600&auto=format&fit=crop" alt="Culture" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600/80 text-white backdrop-blur-sm">Culture</span>
+            </a>
+            <div class="p-5 flex flex-col flex-1">
+              <a href="post.html">
+                <h3 class="font-serif text-lg font-bold text-white leading-snug mb-2 hover:text-brand-300 transition line-clamp-2">
+                  Why Slow Travel Changes the Way You See Everything Else
+                </h3>
+              </a>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+                Spending a month in one city instead of speeding through five forces you to look harder — and what you find is worth it.
+              </p>
+              <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=marco" class="w-7 h-7 rounded-full" alt="Marco" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-300 truncate">Marco Vitali</p>
+                  <p class="text-xs text-slate-600">Feb 18 &middot; 4 min</p>
+                </div>
+                <button class="text-slate-600 hover:text-brand-400 transition" title="Bookmark">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="blog-card card-animate glass rounded-2xl overflow-hidden flex flex-col">
+            <a href="post.html" class="block overflow-hidden h-44 relative">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop" alt="Data" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600/80 text-white backdrop-blur-sm">Data</span>
+            </a>
+            <div class="p-5 flex flex-col flex-1">
+              <a href="post.html">
+                <h3 class="font-serif text-lg font-bold text-white leading-snug mb-2 hover:text-brand-300 transition line-clamp-2">
+                  Visualising Data Stories: The Art of Making Numbers Feel Human
+                </h3>
+              </a>
+              <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+                Great data visualisation isn't about charts — it's about empathy. Let's explore what separates insights from noise.
+              </p>
+              <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=priya" class="w-7 h-7 rounded-full" alt="Priya" />
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-semibold text-slate-300 truncate">Priya Sharma</p>
+                  <p class="text-xs text-slate-600">Feb 21 &middot; 6 min</p>
+                </div>
+                <button class="text-slate-600 hover:text-brand-400 transition" title="Bookmark">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /grid -->
+
+        <!-- Load More -->
+        <div class="mt-10 text-center">
+          <button class="inline-flex items-center gap-2 px-8 py-3 rounded-full glass border border-white/10 text-slate-300 text-sm font-medium hover:border-brand-500/50 hover:text-white transition">
+            Load more articles
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ─────────────── SIDEBAR ─────────────── -->
+      <aside class="lg:w-72 xl:w-80 flex-shrink-0 space-y-6">
+
+        <!-- Categories -->
+        <div class="glass rounded-2xl p-6">
+          <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-4">Categories</h3>
+          <div class="flex flex-col gap-2">
+            <button class="cat-pill active flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>🌐 All topics</span><span class="text-xs opacity-60">48</span>
+            </button>
+            <button class="cat-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>🎨 Design</span><span class="text-xs opacity-60">12</span>
+            </button>
+            <button class="cat-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>💻 Technology</span><span class="text-xs opacity-60">18</span>
+            </button>
+            <button class="cat-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>🤖 AI</span><span class="text-xs opacity-60">9</span>
+            </button>
+            <button class="cat-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>📈 Productivity</span><span class="text-xs opacity-60">7</span>
+            </button>
+            <button class="cat-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>🌍 Culture</span><span class="text-xs opacity-60">6</span>
+            </button>
+            <button class="cat-pill flex items-center justify-between px-4 py-2.5 rounded-xl border border-white/10 text-sm font-medium text-slate-300">
+              <span>📊 Data</span><span class="text-xs opacity-60">5</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trending tags -->
+        <div class="glass rounded-2xl p-6">
+          <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-4">Trending Tags</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#uxdesign</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#machinelearning</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#webdev</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#mindfulness</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#startups</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#writing</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#typescript</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-400 hover:border-brand-500/50 hover:text-brand-300 cursor-pointer transition">#remotework</span>
+          </div>
+        </div>
+
+        <!-- Popular posts -->
+        <div class="glass rounded-2xl p-6">
+          <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-4">Popular This Week</h3>
+          <ol class="space-y-4">
+            <li class="flex gap-4 items-start group">
+              <span class="text-2xl font-black text-white/10 group-hover:text-brand-500/40 transition leading-none mt-0.5">01</span>
+              <div>
+                <a href="post.html" class="text-sm font-semibold text-slate-300 hover:text-white leading-snug line-clamp-2 transition">Why Every Developer Should Learn Basic Design Principles</a>
+                <p class="text-xs text-slate-600 mt-1">3.2k reads</p>
+              </div>
+            </li>
+            <li class="flex gap-4 items-start group">
+              <span class="text-2xl font-black text-white/10 group-hover:text-brand-500/40 transition leading-none mt-0.5">02</span>
+              <div>
+                <a href="post.html" class="text-sm font-semibold text-slate-300 hover:text-white leading-snug line-clamp-2 transition">The Hidden Cost of Technical Debt Nobody Talks About</a>
+                <p class="text-xs text-slate-600 mt-1">2.8k reads</p>
+              </div>
+            </li>
+            <li class="flex gap-4 items-start group">
+              <span class="text-2xl font-black text-white/10 group-hover:text-brand-500/40 transition leading-none mt-0.5">03</span>
+              <div>
+                <a href="post.html" class="text-sm font-semibold text-slate-300 hover:text-white leading-snug line-clamp-2 transition">10 Books That Permanently Changed How I Think</a>
+                <p class="text-xs text-slate-600 mt-1">2.1k reads</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="rounded-2xl p-6 relative overflow-hidden" style="background:linear-gradient(135deg,#1e1b4b,#2d1b69);">
+          <div class="absolute -top-8 -right-8 w-32 h-32 bg-purple-500/20 rounded-full blur-2xl pointer-events-none"></div>
+          <h3 class="text-base font-bold text-white mb-1">Get stories in your inbox</h3>
+          <p class="text-xs text-slate-400 mb-4">Weekly digest. No spam, ever.</p>
+          <input type="email" placeholder="your@email.com" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder-slate-500 outline-none mb-3 focus:border-brand-400 transition" />
+          <button class="w-full py-2.5 rounded-xl shimmer-badge text-white text-sm font-semibold hover:opacity-90 transition">Subscribe →</button>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer class="border-t border-white/5 py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded shimmer-badge flex items-center justify-center text-white text-xs font-black">✦</div>
+        <span class="font-bold text-slate-400">Inkwell</span>
+        <span>&mdash; Stories worth reading</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-slate-300 transition">Privacy</a>
+        <a href="#" class="hover:text-slate-300 transition">Terms</a>
+        <a href="#" class="hover:text-slate-300 transition">RSS</a>
+        <a href="#" class="hover:text-slate-300 transition">Twitter</a>
+      </div>
+      <p>&copy; 2026 Inkwell. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+
+    // Category pill selection
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
